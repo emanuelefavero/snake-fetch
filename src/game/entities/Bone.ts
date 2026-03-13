@@ -16,7 +16,7 @@ export class BoneRenderer {
     this.bone.setVisible(false)
   }
 
-  render(position: GridPosition | null, offset?: PixelPosition) {
+  render(position: GridPosition | null, offset?: PixelPosition, rotation = 0) {
     if (position === null) {
       this.bone.setVisible(false)
       return
@@ -27,6 +27,7 @@ export class BoneRenderer {
       pixelCenter.x + (offset?.x ?? 0),
       pixelCenter.y + (offset?.y ?? 0),
     )
+    this.bone.setRotation(rotation)
     this.bone.setVisible(true)
   }
 
