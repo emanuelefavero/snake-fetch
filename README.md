@@ -1,90 +1,60 @@
-# Phaser Vite TypeScript Template
+# Snake Fetch
 
-This is a Phaser 3 project template that uses Vite for bundling. It supports hot-reloading for quick development workflow, includes TypeScript support and scripts to generate production-ready builds.
+Snake Fetch is a small local multiplayer browser game built with Phaser 3, TypeScript, and Vite.
 
-**[This Template is also available as a JavaScript version.](https://github.com/phaserjs/template-vite)**
+It reworks classic Snake into a two-player fetch loop:
 
-### Versions
+- Player 1 controls a dog that moves on a grid like Snake.
+- Player 2 controls the owner by placing a bone on a valid tile.
+- The dog must collect the bone and return it to the owner.
+- Each successful return increases the dog's length by 1.
 
-This template has been updated for:
+The project is currently in early development and is being built as a minimal, readable codebase with simple Phaser scenes and gameplay logic extracted into focused modules.
 
-- [Phaser 3.90.0](https://github.com/phaserjs/phaser)
-- [Vite 6.3.1](https://github.com/vitejs/vite)
-- [TypeScript 5.7.2](https://github.com/microsoft/TypeScript)
+## Stack
 
-![screenshot](screenshot.png)
+- Phaser 3
+- TypeScript
+- Vite
 
-## Requirements
+## Gameplay Direction
 
-[Node.js](https://nodejs.org) is required to install dependencies and run scripts via `npm`.
+The current design target for v1 is:
 
-## Available Commands
+- fixed-size grid-based movement
+- one dog, one stationary owner, one active bone at a time
+- dog growth only after returning the bone to the owner
+- local multiplayer with keyboard + mouse input
+- game over on wall collision or self collision
 
-| Command               | Description                                                                                              |
-| --------------------- | -------------------------------------------------------------------------------------------------------- |
-| `npm install`         | Install project dependencies                                                                             |
-| `npm run dev`         | Launch a development web server                                                                          |
-| `npm run build`       | Create a production build in the `dist` folder                                                           |
-| `npm run dev-nolog`   | Launch a development web server without sending anonymous data (see "About log.js" below)                |
-| `npm run build-nolog` | Create a production build in the `dist` folder without sending anonymous data (see "About log.js" below) |
+See [docs/game-spec.md](/Users/emanuelefavero/Projects/snake-fetch/docs/game-spec.md) for the gameplay spec.
 
-## Writing Code
+## Development
 
-After cloning the repo, run `npm install` from your project directory. Then, you can start the local development server by running `npm run dev`.
+Requirements:
 
-The local development server runs on `http://localhost:8080` by default. Please see the Vite documentation if you wish to change this, or add SSL support.
+- Node.js
+- npm
 
-Once the server is running you can edit any of the files in the `src` folder. Vite will automatically recompile your code and then reload the browser.
+Commands:
 
-## Template Project Structure
+| Command         | Description                             |
+| --------------- | --------------------------------------- |
+| `npm install`   | Install dependencies                    |
+| `npm run dev`   | Start the local Vite development server |
+| `npm run build` | Create a production build in `dist/`    |
 
-We have provided a default project structure to get you started:
+## Project Structure
 
-| Path               | Description                                           |
-| ------------------ | ----------------------------------------------------- |
-| `index.html`       | A basic HTML page to contain the game.                |
-| `public/assets`    | Game sprites, audio, etc. Served directly at runtime. |
-| `public/style.css` | Global layout styles.                                 |
-| `src/main.ts`      | Application bootstrap.                                |
-| `src/game`         | Folder containing the game code.                      |
-| `src/game/main.ts` | Game entry point: configures and starts the game.     |
-| `src/game/scenes`  | Folder with all Phaser game scenes.                   |
+| Path        | Purpose                            |
+| ----------- | ---------------------------------- |
+| `docs/`     | Design and gameplay specifications |
+| `public/`   | Static assets and global CSS       |
+| `src/`      | Application source                 |
+| `src/game/` | Core Phaser game code              |
 
-## Handling Assets
+## Notes
 
-Vite supports loading assets via JavaScript module `import` statements.
-
-This template provides support for both embedding assets and also loading them from a static folder. To embed an asset, you can import it at the top of the JavaScript file you are using it in:
-
-```js
-import logoImg from './assets/logo.png'
-```
-
-To load static files such as audio files, videos, etc place them into the `public/assets` folder. Then you can use this path in the Loader calls within Phaser:
-
-```js
-preload()
-{
-  //  This is an example of an imported bundled image.
-  //  Remember to import it at the top of this file
-  this.load.image('logo', logoImg)
-
-  //  This is an example of loading a static image
-  //  from the public/assets folder:
-  this.load.image('background', 'assets/bg.png')
-}
-```
-
-When you issue the `npm run build` command, all static assets are automatically copied to the `dist/assets` folder.
-
-## Deploying to Production
-
-After you run the `npm run build` command, your code will be built into a single bundle and saved to the `dist` folder, along with any other assets your project imported, or stored in the public assets folder.
-
-In order to deploy your game, you will need to upload _all_ of the contents of the `dist` folder to a public facing web server.
-
-## Customizing the Template
-
-### Vite
-
-If you want to customize your build, such as adding plugin (i.e. for loading CSS or fonts), you can modify the `vite/config.*.mjs` file for cross-project changes, or you can modify and/or create new configuration files and target them in specific npm tasks inside of `package.json`. Please see the [Vite documentation](https://vitejs.dev/) for more information.
+- Phaser handles the game runtime and rendering.
+- Vite provides the local development server and production build pipeline.
+- Static assets can be served from `public/` or imported from source files when needed.
