@@ -352,7 +352,6 @@ snake-fetch/
 ├── LICENSE
 ├── README.md
 ├── index.html
-├── log.js
 ├── package-lock.json
 ├── package.json
 ├── screenshot.png
