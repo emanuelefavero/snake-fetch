@@ -15,6 +15,7 @@ import {
   MOVE_INTERVAL_MS,
 } from '../constants/gameConstants'
 import { getValidBonePlacement } from '../systems/bonePlacement'
+import { getRenderedBoneOffset, getRenderedBonePosition } from '../systems/boneRender'
 import { queueDirection } from '../systems/input'
 import { advanceRound, applyBonePlacement } from '../systems/roundState'
 import { createInitialGameState, GameState } from '../types/gameState'
@@ -200,9 +201,12 @@ export class Game extends Scene {
   }
 
   private renderState() {
-    this.dogRenderer?.render(this.state.segments, this.state.isCarryingBone)
+    this.dogRenderer?.render(this.state.segments)
     this.ownerRenderer?.render(this.state.ownerPosition)
-    this.boneRenderer?.render(this.state.bonePosition)
+    this.boneRenderer?.render(
+      getRenderedBonePosition(this.state),
+      getRenderedBoneOffset(this.state),
+    )
 
     this.scoreText?.setText(`Score: ${this.state.score}`)
     this.statusText?.setText(this.getStatusText())

@@ -32,7 +32,6 @@ export const COLORS = {
   gridLine: 0x1c3651,
   boardBorder: 0x2f5d86,
   dogHead: 0x2f9e44,
-  dogHeadCarrying: 0xf4a261,
   dogBody: 0x74c69d,
   owner: 0x3a86ff,
   bone: 0xf2e8cf,
